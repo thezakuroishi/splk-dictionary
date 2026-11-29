@@ -1,0 +1,400 @@
+/* ========================================
+   スパリク非公式用語辞典
+   style.css
+======================================== */
+
+
+/* 基本設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fafafa;
+    color: #252525;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+
+    line-height: 1.7;
+}
+
+main {
+    max-width: 760px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+
+/* サイトタイトル */
+
+h1 {
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+}
+
+.note {
+    color: #666;
+    font-size: 0.88rem;
+    margin-bottom: 32px;
+}
+
+
+/* 検索フォーム */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+
+    border: 1px solid #aaa;
+    border-radius: 5px;
+
+    padding: 12px;
+
+    background: #fff;
+    color: #252525;
+
+    font: inherit;
+}
+
+.search input:focus-visible {
+    outline: 2px solid #777;
+    outline-offset: 2px;
+}
+
+
+/* 検索ボタン */
+
+.search button {
+    border: 1px solid #333;
+    border-radius: 5px;
+
+    padding: 10px 20px;
+
+    background: #333;
+    color: #fff;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.search button:hover {
+    background: #4a4a4a;
+}
+
+
+/* ========================================
+   メニュー
+======================================== */
+
+.tabs {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 26px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* 3つのメニューに共通するデザイン */
+
+.tabs .tab-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    margin: 0;
+    padding: 10px 20px;
+
+    border: 1px solid #555;
+    border-radius: 5px;
+
+    background: #fff;
+    color: #252525;
+
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+/* 訪問済みのXリンクも同じ色にする */
+
+.tabs a.tab-button:visited {
+    color: #252525;
+}
+
+
+/* マウスを乗せたとき */
+
+.tabs .tab-button:hover {
+    background: #eee;
+    color: #252525;
+}
+
+
+/* 選択中のタブ */
+
+.tabs .tab-button.active {
+    background: #333;
+    border-color: #333;
+    color: #fff;
+}
+
+
+/* キーボード操作 */
+
+.search button:focus-visible,
+.tabs .tab-button:focus-visible {
+    outline: 2px solid #765b83;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   検索件数・メッセージ
+======================================== */
+
+#status {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+
+/* ========================================
+   用語の詳細表示
+======================================== */
+
+.entry {
+    padding: 18px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.entry h2 {
+    font-size: 1.15rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.entry small {
+    color: #666;
+}
+
+.entry p {
+    margin: 8px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 独自解釈 */
+
+.entry .interpretation {
+    border-left: 3px solid #bbb;
+    padding-left: 12px;
+}
+
+
+/* ========================================
+   五十音順一覧
+======================================== */
+
+
+/* あ行・か行などの見出し */
+
+.group {
+    font-size: 1.1rem;
+
+    margin: 24px 0 0;
+    padding-bottom: 4px;
+
+    border-bottom: 1px solid #d8d3da;
+}
+
+
+/* 一覧の用語ごとの線を消す */
+
+#results .entry:has(> h2 > a) {
+    border: none;
+    box-shadow: none;
+
+    margin: 0;
+    padding: 9px 0;
+}
+
+
+/* 一覧の用語名 */
+
+#results .entry > h2 > a,
+#results .entry > h2 > a:visited {
+    color: #374151;
+
+    font-weight: 500;
+    text-decoration: none;
+}
+
+
+/* 用語名にマウスを乗せたとき */
+
+#results .entry > h2 > a:hover {
+    color: #765b83;
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+
+/* キーボードで用語名を選択したとき */
+
+#results .entry > h2 > a:focus-visible {
+    outline: 2px solid #765b83;
+    outline-offset: 3px;
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+
+/* ========================================
+   プロフィール表
+======================================== */
+
+.profile {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 16px 0;
+
+    font-size: 0.95rem;
+}
+
+.profile th,
+.profile td {
+    border: 1px solid #ddd;
+
+    padding: 10px 14px;
+
+    text-align: left;
+    vertical-align: top;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.profile th {
+    width: 30%;
+
+    background: #f0f0f0;
+
+    font-weight: bold;
+}
+
+.profile td {
+    background: #fff;
+}
+
+
+/* ========================================
+   個別ページのリンク
+======================================== */
+
+#results > a,
+#results > a:visited {
+    display: inline-block;
+
+    margin-top: 18px;
+
+    color: #765b83;
+
+    text-underline-offset: 0.2em;
+}
+
+#results > a:hover {
+    color: #493850;
+}
+
+
+/* ========================================
+   文字装飾
+======================================== */
+
+.entry ruby {
+    ruby-position: over;
+}
+
+.entry rt {
+    font-size: 0.6em;
+}
+
+.entry mark {
+    background: #fff0b3;
+    color: inherit;
+}
+
+.entry code {
+    padding: 0.1em 0.3em;
+
+    border-radius: 3px;
+
+    background: #eee;
+
+    font-family: monospace;
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 600px) {
+
+    main {
+        margin: 28px auto;
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .tabs .tab-button {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .profile th,
+    .profile td {
+        padding: 8px;
+    }
+
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>スパリク非公式用語辞典</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>スパリク非公式用語辞典</h1>
+
+            <p class="note">
+                個人による非公式ファンサイトです。公式情報と独自解釈を区別して掲載しています。
+            </p>
+        </header>
+
+        <!-- 用語検索 -->
+        <form id="searchForm">
+            <label for="query">用語を検索</label>
+
+            <div class="search">
+                <input
+                    id="query"
+                    type="search"
+                    placeholder="用語・説明・キーワード"
+                    autocomplete="off"
+                >
+
+                <button type="submit">検索</button>
+            </div>
+        </form>
+
+        <!-- 検索結果・五十音順一覧・誤字報告 -->
+        <nav class="tabs" aria-label="辞典メニュー">
+            <button
+                id="searchTab"
+                class="tab-button active"
+                type="button"
+            >
+                検索結果
+            </button>
+
+            <button
+                id="listTab"
+                class="tab-button"
+                type="button"
+            >
+                五十音順一覧
+            </button>
+
+            <a
+    href="https://x.com/splk_dic"
+    style="
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 10px 20px;
+        border: 1px solid #555;
+        border-radius: 5px;
+        background: #fff;
+        color: #252525;
+        font: inherit;
+        font-size: .9rem;
+        line-height: 1.4;
+        text-decoration: none;
+    "
+>誤字報告（X）</a>
+        </nav>
+
+        <!-- 検索件数・エラーメッセージ -->
+        <p id="status" aria-live="polite"></p>
+
+        <!-- 検索結果・五十音順一覧・個別ページ -->
+        <section id="results" aria-label="用語一覧"></section>
+    </main>
+</body>
+</html>
